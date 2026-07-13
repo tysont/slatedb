@@ -12,7 +12,6 @@ impl FakeWalWriter {
             estimated_bytes: 0,
             last_flushed_wal_id,
             last_flushed_seq: None,
-            last_purged_wal_id: 0,
             buffered_wal_entries_count: 0,
         };
         Self {

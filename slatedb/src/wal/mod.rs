@@ -146,8 +146,6 @@ pub(crate) struct WalStatus {
     pub(crate) last_flushed_wal_id: u64,
     /// The last sequence number that was durably flushed
     pub(crate) last_flushed_seq: Option<u64>,
-    /// The last WAL file id whose memory was released
-    pub(crate) last_purged_wal_id: u64,
     /// The number of writes currently buffered
     #[allow(dead_code)]
     pub(crate) buffered_wal_entries_count: usize,
@@ -159,9 +157,6 @@ pub enum WalEvent {
     /// Emitted when a WAL file is durably flushed to storage. On receipt of this event, SlateDB
     /// notifies write tasks blocked on [`crate::config::WriteOptions::await_durable`]
     WalFlushed(WalStatus),
-    /// Emitted when the [`WalWriter`] releases buffer memory. WAL implementations that implement
-    /// their own backpressure should not emit this event.
-    MemoryReleased(WalStatus),
 }
 
 /// A listener that's called back on WAL events.
